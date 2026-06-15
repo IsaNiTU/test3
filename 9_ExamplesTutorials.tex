@@ -222,9 +222,9 @@ Integrator      =       Gear
 TimeStep        =       5.0E-4
 Ensemble        =       NPT
 MCORSteps       =       1000
-NVTSteps        =       10000
+NVTSteps        =       100000
 NPTSteps        =       200000
-RunSteps        =       3000000
+RunSteps        =       1000000
 ResultFreq      =       1000
 ErrorsFreq      =       5000
 VisualFreq      =       50000
@@ -273,11 +273,10 @@ LengthUnit      =       3.5
 EnergyUnit      =       100.0
 MassUnit        =       40.0
 Simulation      =       MC
-IntDegFreed     =       Off
 Acceptance      =       0.5
 Ensemble        =       GE
 NVTSteps        =       10000 
-mueVTSteps      =       25000 
+MUVTSteps       =       25000 
 RunSteps        =       200000 
 ResultFreq      =       1000
 ErrorsFreq      =       5000
@@ -331,7 +330,7 @@ Epsilon         =       1.0E10
 
 \section{calculating configurational properties}
 \label{sec:Example_calculating configurational properties}
-In this example the radial distribution function (RDF) in a mixture of LiCl and ethanol is calculated. The calculation is done in a two-step process. In a first \textit{NpT} simulation the density of the mixture is determined. This computed density is used in the following \textit{NVT} simulation to calculate the RDF. In line 17 the keyword \texttt{RDFFreq} enables the calculation of the RDF. The value of keyword \texttt{RDFFreq} sets the interval in time steps in which the results are saved in the seperate \texttt{*.rdf} file. The keyword \texttt{NumShells} in line 34 determines how often the local density between a particle and the cutoff radius is calculated. In this example, the long-range correction is carried out using the ewald method (see Section \ref{sec:Ewald summation}) . The type of correction to be used can be determined with the keyword \texttt{LongRange} (line 19). The parameters in lines 20-23 are used to control the ewald correction in regard of accuracy and computational effort. For example, a higher number of vectors in the reciprocal space (\texttt{NVecMax}) can increase accuracy but also the computation time. The remaining keywords are described in example \ref{sec:Example_Lennard-Jones Fluid}.\\
+In this example the radial distribution function (RDF) in a mixture of LiCl and ethanol is calculated. The calculation is done in a two-step process. In a first \textit{NpT} simulation the density of the mixture is determined. This computed density is used in the following \textit{NVT} simulation to calculate the RDF. In line 17 the keyword \texttt{RDFFreq} enables the calculation of the RDF. The value of keyword \texttt{RDFFreq} sets the interval in time steps in which the results are saved in the seperate \texttt{*.rdf} file. The keyword \texttt{NumShells} in line 34 determines how often the local density between a particle and the cutoff radius is calculated. In this example, the long-range correction is carried out using the ewald method (see Section \ref{sec:Ewald summation}). The type of correction to be used can be determined with the keyword \texttt{LongRange} (line 19). The parameters in lines 20-23 are used to control the ewald correction in regard of accuracy and computational effort. For example, a higher number of vectors in the reciprocal space (\texttt{NVecMax}) can increase accuracy but also the computation time. The remaining keywords are described in example \ref{sec:Example_Lennard-Jones Fluid}.\\
 In the \texttt{*.rdf} file, the local densities are written in columns with reference to the distance in the first column. The top two rows define the particles examined. The first row specifies the particles in ascending ordner according to the listing in the \texttt{*.par} file. If a particle is made up of several groups in the \texttt{*.pm} file, the second row determines which group from the particle is currently being considered. This listing also occurs in ascending order, this time the order in the \texttt{*.pm} file is used. The data can be processed with external tools such as python. An example of a \texttt{*.rdf} file is in \ref{sec:rdf - file}.\\\\
 
 \begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{RDF of LiCl-ethanol mixture},numbers=left,numbersep=-10pt,xrightmargin=5cm]
@@ -418,7 +417,7 @@ CutoffMode   =       COM
 LongRange    =       Ewald
 Kappa        =       5.6
 NsqMax       =       27
-NMax	 =       5
+NMax	     =       5
 NVecMax      =       1000
 NEnsembles   =       1
 CorrfunMode  =       yes
@@ -426,11 +425,10 @@ CorrfunMode  =       yes
 # Ensemble 1
 #
 Temperature  =       298.15
-Pressure     =       0.1
 Density      =       17.896870944
-PistonMass   =       5.0E-4
 NParticles   =       5000
 NComponents  =       3
+
 StepsCorrfun =       1
 Corrlength   =       11582
 SpanCorrfun  =       83
@@ -483,8 +481,8 @@ Simulation   =       MD
 Integrator   =       Gear
 TimeStep     =       0.35E-3
 Ensemble     =       NVT
-NVTSteps     =       7000000
-RunSteps     =       10000000
+NVTSteps     =       700000
+RunSteps     =       1000000
 ResultFreq   =       1000
 ErrorsFreq   =       4000
 NumDenBins   =       160
@@ -549,9 +547,9 @@ Simulation  =       MD
 Integrator  =       Gear
 TimeStep    =       0.5E-3
 Ensemble    =       NPT
-NVTSteps    =       750000
-NPTSteps    =       750000
-RunSteps    =       1500000
+NVTSteps    =       500000
+NPTSteps    =       500000
+RunSteps    =       1000000
 ResultFreq  =       1000
 ErrorsFreq  =       5000
 VisualFreq  =       0

@@ -17,9 +17,12 @@ The source code of all release versions \parencite{Deublein_2011,Glass_2014,Rutk
 \section{Building \textit{ms}2}
 \label{sec:Compiling ms2}
 
-\textit{ms}2 has been tested on Linux and Windows platforms. A short explanation how to install the \textit{ms}2 on Linux is given in the following. Despite the fact that \textit{ms}2 can be used on regular computer machines with 8, 16, or 32 processors, the standard use case of \textit{ms}2 utilizes high performance computing (hpc) machines. 
 
-\textit{ms}2 is a command line-based software. Hence, it is launched by a command line instruction (which can be done manually by a human or conveniently automated by scripts). Before using \textit{ms}2, it has to be compiled by the user on the machine it is to be used. Different Fortran 95 compilers can be used for that task. Details on how \textit{ms}2 can be built and what options the user can use are given in the following. 
+\textit{ms}2 has been tested on Linux and Windows platforms. On Windows systems, it is recommended to use the Windows Subsystem for Linux (WSL2), which provides a native Linux environment for building and running the software. A short explanation of the installation procedure on Linux is given in the following.
+
+Although \textit{ms}2 can be executed on standard multi-core workstations, typical use cases rely on high-performance computing (HPC) systems.
+
+\textit{ms}2 is a command-line based application and is therefore executed via terminal commands, either interactively or through shell scripts. Before running \textit{ms}2, it must be compiled on the target system using a Fortran 95-compatible compiler. Commonly used compilers include \texttt{gfortran}. Further details on building \textit{ms}2 and available compilation options are provided in the following sections.
 
 
 \subsection{Building \textit{ms}2 on Linux platforms and MacOS}
@@ -32,53 +35,59 @@ When compiling \textit{ms}2, a variety of settings can be specified according to
 
 %There's also an obsolete ``Makefile.mult'' containing compiler options that have been used in the past (for systems, which might be already out of service today).
 
-\textbf{Settings in the \texttt{Makefile}}\\
-First of all a compiler has to be chosen. Through the definition of the \texttt{COMPILER} variable, the corresponding file with suffix ``*.mk'' in the ``makefiles'' subdirectory will be included during the execution of \texttt{make}. These files contain specific settings for compilers and/or systems that \textit{ms}2 is suitable for.
-\begin{itemize}
-	\item Version:\\
-	\texttt{TARGET~=~RELEASE} or \texttt{DEBUG}\\
-	The \texttt{DEBUG} version is manly used by developers. Default is \texttt{RELEASE}.
-	\item FORTRAN Compiler:\\
-	\texttt{COMPILER~=~INTEL}, \texttt{GNU}, \texttt{PGI} or \texttt{CRAY}\\
-	The entry \texttt{GNU} found in the given Makefile corresponds to ``makefiles/GNU.mk'', which contains settings for the widely used \href{http://www.gnu.org/software/gcc/}{GNU compiler}. There are other predefined settings available, like ``INTEL'' for the \href{https://software.intel.com/en-us/intel-compilers}{INTEL compiler}. The default value is \texttt{GNU}, since that compiler is freeware. 
-%	(@Martin: hier auch die Cray und Ace compiler aufnehmen?)   Auch etwas zu pgi schreiben?
-	\item Parallelization protocol:\\
-	\texttt{MPI~=~1} or \texttt{0} or \\
-	\texttt{OMP~=~1} or \texttt{0}\\
-	These parameters have to be set to invoke the implemented parallelization schemes. 
-\end{itemize}
-For optimal performance, the recommended configuration is the combination of \texttt{INTEL} compiler and \texttt{MPI} parallelization, which delivers the best results.
+\textbf{Settings in the \texttt{Makefile}}
 
-The make command produces one executable file of \textit{ms}2. To optimize the execution speed of the program for each application, the user should set the Feature Compiler Flags \texttt{TRANS}, \texttt{HBOND}, \texttt{OSMOP}, \texttt{SHIFTED} and \texttt{SP} according the Simulation dependencies -- especially if the user wants to run large numbers of simulations with one executable. We suggest only to set a \texttt{Compiler Variable = 1} if you want to use this certain feature, otherwise they will slow down your simulation speed.
+The build system of \textit{ms}2 is controlled via a central \texttt{Makefile}. The variable \texttt{COMPILER} selects the corresponding compiler-specific configuration file located in the \texttt{makefiles} directory. These files define system- and compiler-dependent settings used during compilation.
+
 \begin{itemize}
-	\item Transport properties:\\
-	\texttt{TRANS~=~1} or \texttt{0}\\
-	To produce an executable that samples transport properties (like diffusion and conductivity)  \texttt{TRANS~=~1} has to be set. A value of \texttt{0} means that the routines for the calculation of transport properties are not compiled. The default value is \texttt{0}, since the program execution for the sampling of the default properties is faster in that case.
-	\item Hydrogen-bonding evaluation:\\
-	\texttt{HBOND~=~1} or \texttt{0}\\
-	If you want to have a look at the H-Bonds in your system, turn this on (set variable \texttt{1}). % See chapter \ref{sec:H-Bonding} for more information. 
-	It enables you to specify a geometric criterion for H-bonds in your input files. \textit{ms}2 plots then the pursuant H-bonding statistics. A Value of \texttt{0} means, that the routines for the calculation of H-bonds are not to be compiled. The default value is \texttt{0}, since the program execution for the sampling of the default properties is faster in that case.
-	\item Osmotic pressure:\\
-	\texttt{OSMOP~=~2}, \texttt{1} or \texttt{0}\\
-	This flag enables the osmotic pressure method with value \texttt{1}% described in section \ref{sec:OsmoticPressure}
-	. The value \texttt{2} enables the pressure profile along the density profile and osmotic pressure results. %was macht der Value 1?!?!?
-	 A Value of \texttt{0} means, that the routines for use of the osmotic pressure method are not to be compiled. The default value is \texttt{0}.
-	The osmotic pressure method, with values \texttt{1} and \texttt{2}, works only in MD simulations.
-	\item Truncated and shifted Mie potential:\\
-	\texttt{SHIFTED~=~1} or \texttt{0}\\
-	This flag enables the truncated and shifted Mie potential with value \texttt{1}. A value of \texttt{0} means that the full Mie potential with analytical cutoff corrections is used. The default value is \texttt{0}.
-	 \item Single precision:\\
-	 \texttt{SP~=~1} or \texttt{0}\\
-	 To speed up your simulation you can choose single precision (set value \texttt{1}) instead of the default double precision  (set value \texttt{0}). Users are advised to use \texttt{SP~=~1} with care.
-	 \item Smooth particle mesh Ewald\\
-	 \texttt{SPME~=~1} or \texttt{0}\\
-	 This flag enables the smooth particle mesh Ewald method for calculation of long range electrostatic interactions.
-	 The value of \texttt{1} enables the smooth particle Ewald method.
-	 The default is \texttt{0}.
-	 \item Name of the executable file:\\
-	 \texttt{PROG~=~String}\\
-	 The user can set the value to adapt the name of the executable file that is produced by the make command. According to the values of \texttt{TRANS}, \texttt{HBOND}, \texttt{OSMOP}, \texttt{SHIFTED}, \texttt{SP}, \texttt{COMPILER} and \texttt{TARGET} the executable will have an addition in its name respectively.
+
+	\item \textbf{Build type:}\\
+	\texttt{TARGET = RELEASE} or \texttt{DEBUG}\\
+	The \texttt{RELEASE} configuration is intended for production runs. The \texttt{DEBUG} configuration enables additional debugging options and is primarily used during development.
+	\item \textbf{Fortran compiler selection:}\\
+	\texttt{COMPILER = GNU}, \texttt{INTEL}, \texttt{PGI} or \texttt{CRAY}\\
+	Each option corresponds to a compiler-specific configuration file (e.g. \texttt{GNU.mk}), which contains the required compiler flags and build settings. The GNU toolchain (gfortran) is commonly used and widely available. Other compilers may provide improved performance depending on the target system.
+	\item \textbf{Parallel execution settings:}\\
+	\texttt{MPI = 1 or 0}, \texttt{OMP = 1 or 0}\\
+	These flags enable or disable MPI and OpenMP parallelization at compile time. MPI is used for distributed-memory parallelization, while OpenMP enables shared-memory parallelization within a node.
+
 \end{itemize}
+
+The \texttt{make} command produces a single executable of \textit{ms}2. The executable name can be configured via the \texttt{PROG} variable and may include tags reflecting the selected build configuration.
+
+Variables defined in the \texttt{Makefile} can be overridden directly at build time by passing them as command-line arguments to \texttt{make}. This allows flexible configuration without modifying the build files.
+
+Example: \texttt{make TARGET=RELEASE COMPILER=GNU}
+
+\textbf{Feature selection at compile time}
+
+Several simulation features are controlled via compile-time flags in the \texttt{Makefile}. These flags determine which routines are included in the final executable. This approach allows optimized binaries for specific use cases, especially when running large batches of simulations.
+
+\begin{itemize}
+
+	\item \textbf{Transport properties:}\\
+	\texttt{TRANS = 1 or 0}\\
+	Enables the calculation of transport properties such as diffusion and conductivity.
+	\item \textbf{Hydrogen bonding analysis:}\\
+	\texttt{HBOND = 1 or 0}\\
+	Enables hydrogen-bond analysis based on geometric criteria defined in the input files. If disabled, related routines are not included in the executable.
+	\item \textbf{Osmotic pressure method:}\\
+	\texttt{OSMOP = 0, 1 or 2}\\
+	Enables the osmotic pressure method in molecular dynamics simulations. The different values activate different levels of output related to pressure and density profiles.
+	\item \textbf{Mie potential treatment:}\\
+	\texttt{SHIFTED = 1 or 0}\\
+	Enables the use of a truncated and shifted Mie potential. If disabled, the full Mie potential with analytical corrections is used.
+	\item \textbf{Precision mode:}\\
+	\texttt{SP = 1 or 0}\\
+	Enables single precision arithmetic. This may improve performance but can reduce numerical accuracy. Double precision is used by default.
+	\item \textbf{Electrostatics:}\\
+	\texttt{SPME = 1 or 0}\\
+	Enables the smooth particle mesh Ewald method for long-range electrostatic interactions.
+	\item \textbf{Executable naming:}\\
+	\texttt{PROG = string}\\
+	Defines the name of the generated executable. The final name may include tags reflecting compiler choice, target type, and enabled features.
+\end{itemize}
+
 
 % Beispiel Tabelle machen?!?!
 
@@ -88,7 +97,7 @@ The make command produces one executable file of \textit{ms}2. To optimize the e
 %Compiler flags
 
 \renewcommand{\arraystretch}{1.2}
-\begin{table}[h!]
+\begin{table}[h]
 	\centering
 	\begin{tabular}{llll}
 		\toprule
@@ -150,38 +159,28 @@ The make command produces one executable file of \textit{ms}2. To optimize the e
 % was ist mit PGI in Tabelle?!
 \renewcommand{\arraystretch}{1}
 
-\pagebreak
 
+\textbf{Compiler-related \texttt{*.mk} files}
 
-\textbf{Compiler-related \texttt{*.mk} files}\\
-For each supported compiler, the subdirectory \texttt{makefiles} in \texttt{src} contains one \texttt{*.mk} file, e\,g. \texttt{INTEL.mk}. The first three lines define the used FORTRAN95 comilers. In rare system depending cases, the optimisation degree (the integer after the -O for the \texttt{F90FLAGS\_RELEASE} has to be decreased to 2 or 1). It is suggested to use the \texttt{mpiifort} or \texttt{mpiifx}-Compiler in case you are using the \texttt{INTEL.mk}.
+For each supported compiler, the subdirectory \texttt{makefiles} in \texttt{src} contains a corresponding \texttt{*.mk} configuration file (e.g. \texttt{INTEL.mk}). These files define compiler commands and compiler flags used during the build process.
 
-\textbf{make command line options}\\
-Instead of changing the Makefile, the definitions can also be set directly in the command line, that will overwrite the settings in the makefile. For example:\\
+In some system-specific cases, the optimization level (e.g. the value following \texttt{-O} in \texttt{F90FLAGS\_RELEASE}) may need to be adjusted (typically reduced to \texttt{-O2} or \texttt{-O1}) to ensure stable compilation or execution.
 
-%\begin{lstlisting}
-\texttt{make TARGET=RELEASE COMPILER=GNU}
+For Intel-based toolchains, the use of the MPI wrapper compilers \texttt{mpiifx} or \texttt{mpiifort} is recommended when available.
+
 
-\textbf{job submission file for compiling \textit{ms}2}\\
-Here is a sample job submission file to submit \textit{ms}2 compilation job to computing nodes of an hpc machine, using Slurm workload manager, using Intel compiler and two flags, that will produce the \textit{ms}2 executable \texttt{ms2\_INTEL\_mpi} in the \texttt{src} folder,
-\vspace{0.7cm}
-\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{compileSubmit file for submitting compilation job},numbers=left,numbersep=-10pt,xrightmargin=5cm]
-#!/bin/bash
-#SBATCH -N 1
-#SBATCH -n 16
-#SBATCH --partition=skylake-96
-#SBATCH -t 00:25:00
-#SBATCH -J ms2Compile
+\textbf{Compilation of \textit{ms}2 on HPC systems}
 
-module load intel/2022
+On most HPC systems, \textit{ms}2 is compiled directly on the login node or within an interactive session on a compute node, depending on the local system policy. Compilation does not require a Slurm batch job in standard configurations.
 
+After loading the required compiler and MPI modules, the program is built using \texttt{make}:
+
+\begin{Verbatim}
+module load intel-oneapi-mpi
 make TARGET=RELEASE COMPILER=INTEL MPI=1
 \end{Verbatim}
-Users are advised to adopt the \texttt{SBATCH} flags and modules in accordance with the requirements at their concerned hpc machine.
 
-If the above file as well as the source code are in the same directory, compilation job can be submitted as:\\
-
-\texttt{sbatch compileSubmit}
+The exact module names and compiler versions depend on the local HPC environment.
 
 %\end{lstlisting}
 %These settings will overwrite the ones in the Makefile.
@@ -202,15 +201,12 @@ If the above file as well as the source code are in the same directory, compilat
 %% gab es nicht einen Flag um den Namen der executable zu definieren?!
 
 
-
-	
-
-% Hier ein Beispiel mit Erläuterung einbauen!!!!
-
-
-
 \subsection{Building on Windows}
-\textit{ms}2 can also be executed on windows systems. The source code has to be downloaded and compiled in a similar way as for Linux platforms. It is suggested to use a Linux-like shell, for example \href{https://www.cygwin.com}{\textit{cygwin}}. It provides a terminal window that runs a handsome Linux shell and comes with the \textit{GNU gfortran} compiler\footnote{during the installation of cygwin, all the FORTRAN depending packages have to be tagged.}. This is very useful, since \textit{ms}2 is a command line-based program whose utilization is in our experience best in combination with the standard Linux commands, such as \texttt{sed}, \texttt{awk}, \texttt{grep}, \texttt{find} etc.. Additionally, the preparation of input files and analysis of the output files of \textit{ms}2 can be done by shell scripts. The installation of \textit{ms}2 in \textit{cygwin} follows the installation instructions on Linux platforms discussed above. Of course, \textit{ms}2 can also be compiled using standard windows tools.
 
+\textit{ms}2 can be compiled and executed on Windows systems. The recommended approach is to use the Windows Subsystem for Linux (WSL2), which provides a native Linux environment inside Windows. Source code can be downloaded and compiled in the same way as on a Linux system, using standard build tools such as \texttt{gcc} and \texttt{gfortran}.
+
+WSL2 supports common Linux command-line utilities (e.g. \texttt{sed}, \texttt{awk}, \texttt{grep}, \texttt{find}) and is therefore well suited for running \textit{ms}2, which is a command-line based program. Input file preparation and output analysis can be performed using shell scripts in the WSL environment.
+
+Alternatively, \textit{ms}2 can also be compiled using native Windows toolchains such as MSYS2/MinGW-w64 or Intel oneAPI compilers, provided that compatible Fortran support is available. The installation procedure in these environments follows the same general steps as on Linux systems.
 
 
