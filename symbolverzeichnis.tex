@@ -1,0 +1,278 @@
+
+
+\renewcommand{\arraystretch}{1.2}	
+{ % Tabellendefinitionen gelten nur in diesem Dokument
+	
+	% Longtable auf Spaltebreite ausdehnen
+	\setlength\LTleft{0pt}
+	\setlength\LTright{0pt}
+	% Definition neuer Spaltentypen
+	\newcolumntype{Z}{>{$}p{0.15\linewidth}<{$}} % Symbol (mit Matheumgebung)
+	\newcolumntype{A}{>{\bfseries} p{0.15\linewidth}} % Abkürzung (fett)
+	\newcolumntype{B}{l @{\extracolsep{\fill}}} % Beschreibung
+	
+	\chapter{List of abbreviations}
+%	\chapter{List of symbols and abbreviations}
+	
+%	\section*{Symbols}
+%	
+%	\begin{longtable}{Z B r}
+%		\textbf{symbol} & \textbf{meaning}         &  \\
+%		\addlinespace
+%		\endhead
+%		% Symbolspalte wird immer in Matheumgebung gesetzt --> $ $ nicht nötig
+%		
+%		A    & Helmholtz energy &  \\
+%		a      &  probability that determines whether the newly generated state is accepted or not &  \\
+%		B     & intermolecular potential  &  \\ % by \cite{gray}
+%		c_\mathrm{p}   & molar isobaric heat capacity &  \\
+%		c_\mathrm{v}   & molar isochoric heat capacity &  \\
+%%		D     & self-diffusion coefficient  &  \\
+%		D     & Maxwell-Stefan diffusion coefficient &  \\
+%		E     & total hamiltonian of the system &  \\
+%		E     & internal energy &  \\
+%		F     & molecular degrees of freedom in the system &  \\
+%		G     & Gibbs energy &  \\
+%		g     & radial distribution function &  \\
+%		H     & enthalpy &  \\
+%		H  & Henry’s law constant &  \\
+%		I     & matrix of angular momentum of inertia &  \\
+%		j_\mathrm{e} & electric current flux &  \\
+%		J_\mathrm{p}   &  stress tensor &  \\
+%		K     & total kinetic energy of the system &  \\
+%		k_\mathrm{B}   & Boltzmann’s constant &  \\
+%		l     & length &  \\
+%		L & phenomenological coefficients which are related to transport diffusion in a mixture &  \\
+%		M     & molar mass &  \\
+%		m     & mass  &  \\
+%		n_i  & solvation number around molecule $i$ &  \\
+%		N_\mathrm{A}   & Avogadro constant &  \\
+%		N  & number of  molecules  &  \\
+%		p     & pressure &  \\
+%		P  & probability for a configuration &  \\
+%		q     & point charges magnitude &  \\
+%		Q     & quadrupole moment &  \\
+%		$\textit{R}$     & molar or universal gas constant &  \\
+%		r      & distance &  \\
+%		r_\mathrm{c}   & cut-off radius  &  \\
+%		S     & entropy &  \\
+%		T     & temperature &  \\
+%		t     & time  &  \\
+%		U     &  total potential energy of the system &  \\
+%		u     & intermolecular potential energy  &  \\
+%		V     & volume &  \\
+%		v     & velocity  &  \\
+%		w     & speed of sound &  \\
+%		$w $    & angular velocity &  \\
+%		x     & composition of the liquid &  \\
+%		
+%		
+%		%************************************************************************
+%	\end{longtable}
+%	
+%	
+%	\section*{Greek Symbols}
+%	
+%	\begin{longtable}{Z B r}
+%		\textbf{symbol} & \textbf{meaning}         &  \\
+%		\addlinespace
+%		\endhead
+%		% Symbolspalte wird immer in Matheumgebung gesetzt --> $ $ nicht nötig
+%		%************************************************************************
+%		\alpha & trial probability of occurrence of a certain based on the current configuration &  \\
+%		\alpha_p & volume expansivity &  \\
+%		\beta & inverse temperature &  \\
+%		\beta_T & isothermal compressibility &  \\
+%		\varepsilon & Lennard-Jones energy parameter &  \\
+%		\epsilon_0 & permittivity of the vacuum &  \\
+%		\eta  & combination rule parameter &  \\
+%		\eta  & shear viscosity &  \\
+%		\eta_v & bulk viscosity &  \\
+%		\Gamma & torque  &  \\
+%		\lambda & thermal conductivity &  \\
+%		\mu   & dipole moment  &  \\
+%		\phi  & azimuthal angle, to the positive $x$ axis  &  \\
+%		\varphi & angle &  \\
+%		\pi  &  transition probability between two states&  \\
+%		\rho &  number density  &  \\
+%		\sigma   &  Lennard-Jones size  parameter &  \\
+%		\theta & polar angle, to the positive $z$ axis &  \\
+%		\theta & unit step function &  \\
+%		\Theta & Heaviside function &  \\
+%		\tilde{\mu} & chemical potential  &  \\
+%		\xi   &  combination rule parameter &  \\
+%		
+%		%************************************************************************
+%	\end{longtable}
+%	
+%	
+%	\section*{Subscript/Superscript}
+%	
+%	\begin{longtable}{Z l} 
+%		\textbf{symbol} & \textbf{meaning} \\
+%		\addlinespace
+%		\endhead
+%		% Symbolspalte wird immer in Matheumgebung gesetzt --> $ $ nicht nötig
+%		%************************************************************************
+%		*     & reduced physical quantities \\
+%		\inf  & infinite dilution \\
+%		D    & Dipole\\
+%		\mathrm{id}    & ideal gas contribution \\
+%		\mathrm{L}     & local\\
+%		\mathrm{LJ}    & Lennard-Jones\\
+%		q     & Point charge\\
+%		Q    & Quadrupole \\
+%		\mathrm{ref}   & reference \\
+%		\mathrm{res}   & residual part \\
+%		x     &  vector components \\
+%		y     &  vector components \\
+%		z     &  vector components \\
+%		
+%		
+%		
+%		
+%		%************************************************************************
+%	\end{longtable}
+%	
+%	
+\begin{longtable}{ A l}
+	%************************************************************************
+	
+	H-bonding & Hydrogen bonding \\
+	LJ sites & Lennard-Jones sites \\
+	LRC   & long range correction \\
+	MC    & Monte-Carlo \\
+	MD    & Molecular dynamics \\
+	NpH   & Isoenthalpic–isobaric ensemble \\
+	NpT   & isobaric-isothermal ensemble  \\
+	NVE   & micro-canonical ensemble  \\
+	NVT   & canonical ensemble \\
+	pseudo-$\mu V T$ & grand equilibrium method \\
+	RDF   & radial distribution function \\
+	RF & reaction field   \\
+	SVC & second virial coefficient\\
+	VLE   & Vapour-liquid equilibrium \\
+\end{longtable}
+
+
+
+\setcounter{table}{0}
+% setzt den Tabellenzähler zurück, damit das Symbolverzeichnis
+% nicht mitgezählt wird
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "master"
+%%% coding: utf-8
+%%% End: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%{ % Tabellendefinitionen gelten nur in diesem Dokument
+%
+%% Longtable auf Spaltebreite ausdehnen
+%\setlength\LTleft{0pt}
+%\setlength\LTright{0pt}
+%% Definition neuer Spaltentypen
+%\newcolumntype{Z}{>{$}p{0.15\linewidth}<{$}} % Symbol (mit Matheumgebung)
+%\newcolumntype{A}{>{\bfseries} p{0.15\linewidth}} % Abkürzung (fett)
+%\newcolumntype{B}{l @{\extracolsep{\fill}}} % Beschreibung
+%
+%
+%\chapter{Symbolverzeichnis}
+%
+%\section*{Formelzeichen}
+%
+%\begin{longtable}{Z B r}
+%\textbf{Symbol} & \textbf{Bedeutung}         & \textbf{Einheit} \\
+%\addlinespace
+%\endhead
+%% Symbolspalte wird immer in Matheumgebung gesetzt --> $ $ nicht nötig
+%%************************************************************************
+%a               & Länge                      & \SI{}{m}         \\
+%b               & Breite                     & \SI{}{m}         \\
+%c               & spezifische Wärmekapazität & \SI{}{kJ/(kg.K)} \\
+%\ell            & charakteritische Länge     & \SI{}{m}         \\
+%Re              & Reynoldszahl               &                  \\ 
+%w               & Strömungsgeschwindigkeit   & \SI{}{m/s}       \\ 
+%%************************************************************************
+%\end{longtable}
+%
+%
+%\section*{Griechische Symbole}
+%
+%\begin{longtable}{Z B r}
+%\textbf{Symbol} & \textbf{Bedeutung}         & \textbf{Einheit} \\
+%\addlinespace
+%\endhead
+%% Symbolspalte wird immer in Matheumgebung gesetzt --> $ $ nicht nötig
+%%************************************************************************
+%\lambda         & Wärmeleitfähigkeit         & \SI{}{W/(m~K)}   \\ 
+%\nu             & kinematische viskosität    & \SI{}{m^2/s}     \\
+%\varrho         & Dichte                     & \SI{}{kg/m^3}     \\
+%%************************************************************************
+%\end{longtable}
+%
+%
+%\section*{Indizes}
+%
+%\begin{longtable}{Z l} 
+%\textbf{Symbol} & \textbf{Bedeutung} \\
+%\addlinespace
+%\endhead
+%% Symbolspalte wird immer in Matheumgebung gesetzt --> $ $ nicht nötig
+%%************************************************************************
+%\mathrm{L}      & Luft               \\
+%\mathrm{p}      & isobar             \\
+%%************************************************************************
+%\end{longtable}
+%
+%
+%
+%\chapter{Abkürzungsverzeichnis}
+%
+%\begin{longtable}{@{} A l @{}}
+%%************************************************************************
+%eps & Encapsulated PostScript  \\
+%pdf & Portable Document Format \\
+%svg & Scalable Vector Format   \\
+%%************************************************************************
+%\end{longtable}
+%}
+%
+%
+%\setcounter{table}{0}
+%% setzt den Tabellenzähler zurück, damit das Symbolverzeichnis
+%% nicht mitgezählt wird
+%
+%
+%%%% Local Variables: 
+%%%% mode: latex
+%%%% TeX-master: "master"
+%%%% coding: utf-8
+%%%% End: 

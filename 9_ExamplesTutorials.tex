@@ -1,0 +1,646 @@
+
+%\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{Example file 1 },numbers=left,numbersep=-10pt,xrightmargin=5cm]
+%\end{Verbatim}
+
+\chapter{Examples \& Tutorials}
+\label{sec:Examples Tutorials}
+
+% Input und Output kurz erläutern.
+
+This part of the manual presents example applications demonstrating the use of the provided software. The examples have been selected to cover a broad range of application scenarios. Each problem is briefly described, and the corresponding input files are provided; some output files are also included.
+The input and output data for these examples are part of the \textit{ms}2 distribution and can be found in the ``Examples'' - directory. \\
+The first part includes mini examples intended to verify the correct installation of \textit{ms}2 (see Section \ref{sec:miniexamples}). Detailed explanations and recommendations regarding the .par parameter files are provided in the subsequent examples (Sections \ref{sec:Example_Lennard-Jones Fluid} to \ref{sec:Example_multi-Ensemble method}), based on specific test cases.
+
+Keywords are listed in Section \ref{sec:Keywords}.\\
+\texttt{.pm} files are described in Section \ref{sec:pm - file}.\\
+\texttt{.par} files are described in Section \ref{sec:par - file}.\\
+
+\section{Mini Examples – MD and MC}
+\label{sec:miniexamples}
+
+Two mini examples are provided to verify the correct installation and compilation of \textit{ms}2. Both Molecular Dynamics (MD) and Monte Carlo (MC) simulation techniques are demonstrated. The required parameter files (.par) and potential model files (.pm) are included below. MD simulation can be executed using the following steps:
+
+\begin{itemize} 
+	\item Navigate to the MD folder containing the input files. 
+	\item Start the simulation using the appropriate command below, depending on which compiler was used to build ms2: 
+	\begin{itemize} 
+		\item ./../../src/ms2\_GNU Argon\_NVT\_130K.par 
+		\item ./../../src/ms2\_INTEL\_mpi Argon\_NVT\_130K.par 
+	\end{itemize} \item Output files will be generated in the same folder. 
+\end{itemize}
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{MD: Argon },numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# ms2 parameterfile 
+# General simulation parameters
+Units           =       SI
+LengthUnit      =       3.3952
+EnergyUnit      =       116.79
+MassUnit        =       39.948
+Simulation      =       MD
+Integrator      =       Gear
+TimeStep        =       0.0005
+Ensemble        =       NVT
+NVTSteps        =       1000
+RunSteps        =       5000
+ResultFreq      =       1000
+ErrorsFreq      =       1000
+VisualFreq      =       0
+CutoffMode      =       COM
+NEnsembles      =       1
+
+Temperature     =       130.022
+Density         =       27.9320
+NParticles      =       500
+NComponents     =       1
+
+PotModel        =       Ar.pm
+MolarFract      =       1.0
+ChemPotMethod   =       Widom
+NTest           =       2000
+
+Cutoff          =       4.5
+Epsilon         =       1.0E10
+\end{Verbatim}
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{MD: Argon },numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# potentail model parameters 
+NSiteTypes      =       1
+
+SiteType        =       LJ126
+NSites          =       1
+
+x               =       0.0
+y               =       0.0
+z               =       0.0
+sigma           =       3.3952
+epsilon         =       116.79
+mass            =       39.948
+
+NRotAxes        =       0
+\end{Verbatim}
+
+MC simulation can be executed using the following steps:
+
+\begin{itemize} 
+	\item Navigate to the MC folder containing the input files. 
+	\item Start the simulation using the appropriate command below, depending on which compiler was used to build ms2: 
+	\begin{itemize} 
+		\item mpirun -np 8 ./../../src/ms2\_GNU MUVL\_2\_1k.par 
+		\item mpirun -np 8 ./../../src/ms2\_INTEL\_mpi MUVL\_2\_1k.par
+	\end{itemize} \item Output files will be generated in the same folder. 
+\end{itemize}
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{MC: Lennard-Jones  },numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# ms2 parameterfile 
+# General simulation parameters
+Units           =       Reduced
+LengthUnit      =       1.0
+EnergyUnit      =       1.0
+MassUnit        =       1.0
+Simulation      =       MC
+Acceptance      =       0.5
+Ensemble        =       MUVL
+NVTSteps        =       1000
+MUVLSteps       =       2000
+RunSteps        =       5000
+ResultFreq      =       1000
+ErrorsFreq      =       5000
+VisualFreq      =       0
+CutoffMode      =       COM
+mpiMCCommonGroups =     4
+
+Temperature     =       2
+Hamiltonian     =       1.6914
+Density         =       0.2
+NParticles      =       864
+NComponents     =       1
+
+PotModel        =       1CLJ.pm
+MolarFract      =       1.0
+ChemPot         =      -2.0079
+
+Cutoff          =       4.0
+Epsilon         =       1.0E10
+
+\end{Verbatim}
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{MC: Lennard-Jones  },numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# potentail model parameters 
+NSiteTypes      =       1
+
+SiteType        =       LJ126
+NSites          =       1
+
+x               =       0.0
+y               =       0.0
+z               =       0.0
+
+sigma           =       1.0
+epsilon         =       1.0
+mass            =       1.0
+
+NRotAxes        =       auto
+\end{Verbatim}
+
+\section{Lennard-Jones fluid}
+\label{sec:Example_Lennard-Jones Fluid}
+This example demonstrates the simulation of a simple \textit{Lennard-Jones fluid} using MD and the calculation of its chemical potential. The complete \texttt{.par} file is provided below. 
+%The corresponding \texttt{.pm} file for this simulation is shown in Section~\ref{sec:Potential Models in the ms2-distribution}.
+
+The MD simulation is carried out in the \textit{NVT} ensemble, and the chemical potential is computed using Widom's test particle insertion method. Additionally, the calculation of transport properties is enabled.
+
+Lines 1 to 6 contain header information and unit specifications. Lines 7 to 10 define general simulation settings, including: simulation type (= \texttt{MD}), the integration method, the timestep for solving Newton’s equations of motion, and the definition of the physical system. The keyword for ensemble \texttt{NVT} indicates that the user must provide the number of particles, the temperature, and the volume (i.e., the density) of the simulation system. Lines 11 to 13 define the number of MD steps: 0 steps are used for the MC relaxation loops during pre-equilibration. If this setting is set to a non-zero value, it can help avoid poor initial configurations and improve the stability and efficiency of the simulation. Following this, 300,000 steps are performed for equilibration, and 1,000,000 steps are executed in the production run, during which equilibrium thermodynamic properties are evaluated. Lines 14 to 16 set the output frequencies for writing: running averages (to \texttt{.rav} and \texttt{.run}), error estimates (to \texttt{.res}), and trajectory data (to \texttt{.vim}). Line 17 specifies the algorithm used for determining the cutoff distance between interaction sites, and Line 18 sets the number of state points to be simulated with this \texttt{*.par} input file to one. The evaluation of multiple state points using a single input file is explained in Section~\ref{sec:multiple Ensembles for multiple state points} – \textit{MultiEnsemble}. Lines 20 to 31 define the settings for the single state point (ensemble) used in this simulation. The temperature and density serve as initial values, with temperature controlled by a thermostat (see Section~\ref{sec:Molecular Dynamics} for more details).
+
+
+The molecule file \texttt{lj.pm}, specified in line 33, defines the properties of the single component introduced in line 27. This component is placed 1372 times in the simulation domain, as configured in line 26. The chemical potential is calculated using the Widom method (see Section \ref{sec:widom}) defined in line 36, with 3000 test particle insertions set in line 37. Line 39 specifies the cutoff distance used for force calculations. The parameters for the Lennard-Jones interaction, such as $\varepsilon$ and $\sigma$, are defined within the \texttt{*.pm} file. Transport property calculations are also enabled in this example; further details are given in Section~\ref{sec:Transport properties}.
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{Lennard-Jones fluid},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# ms2 parameterfile 
+# General simulation parameters
+Units         =       Reduced
+LengthUnit    =       1.0
+EnergyUnit    =       1.0
+MassUnit      =       1.0 
+Simulation    =       MD
+Integrator    =       Gear
+TimeStep      =       0.0010
+Ensemble      =       NVT
+MCORSteps     =       0
+NVTSteps      =       300000
+RunSteps      =       1000000
+ResultFreq    =       1000
+ErrorsFreq    =       5000
+VisualFreq    =       0
+CutoffMode    =       COM
+NEnsembles    =       1
+CorrfunMode   =       yes
+#
+# Ensemble 1
+#
+Temperature   =       1.10
+Density       =       0.66
+NParticles    =       1372
+NComponents   =       1
+StepsCorrfun  =       1
+Corrlength    =       6000
+SpanCorrfun   =       300
+ViewCorrfun   =       100
+ResultFreqCF  =       1
+
+PotModel      =       lj.pm
+MoleFract     =       1.0
+ChemPotMethod =       Widom
+NTest         =       3000
+
+Cutoff        =       6.3
+Epsilon       =       1.0E10
+\end{Verbatim}
+
+\vspace{1cm}
+
+
+
+\section{Vapour-Liquid Equilibrium of a \ce{N2} -- Ethane mixture}
+\label{sec:Example_Vapour-Liquid Equilibrium of a N2 - Ethane mixture}
+The following example is used to calculate the saturated vapor state point of a vapor-liquid equilibrium (VLE) system. The calculation method is described in Section~\ref{sec:Vapour-liquid equilibrium} and is based on a combined two-step procedure to predict the VLE scenario. An explanation of the keywords is given in \ref{sec:Keywords} or are explained in \ref{sec:Example_Lennard-Jones Fluid}. 
+
+In the first step, an \textit{NpT} simulation of the liquid phase is performed at a given temperature $T$, mole fraction $x$, and an initial pressure $p_0$ to determine the properties required for the subsequent GE ensemble simulation.
+
+Lines 3 to 19 define the general simulation settings, which have already been explained in the previous section (see Section \ref{sec:Example_Lennard-Jones Fluid}). A new feature introduced here is the long-range correction; more details about this can be found in Section \ref{sec:Reaction Field}.
+
+Lines 22 to 28 describe the settings for the single state point (ensemble) used in this simulation. Specifically, a barostat is applied for the \textit{NpT} simulation, and therefore the keyword \texttt{PistonMass} must be defined. This parameter controls pressure fluctuations in the system by acting as a movable boundary that adjusts the simulation box volume. It influences how quickly the volume responds to pressure changes.
+
+The molecule definitions are provided in Lines 30 to 48. The potential models are specified in the files \texttt{C2H6\_VIII.pm} and \texttt{N2\_XX.pm}. Since this is a binary mixture, mole fractions must be defined for the calculations. The chemical potential is calculated using the thermodynamic integration methodology (see Section \ref{sec:Thermodynamic Integration}). This requires four parameters, which are specified in Lines 34 to 37. Additionally, in lines 50 and 51 the mixture rule parameters are needed and are described in Section~\ref{sec:Lennard Jones Potential}.
+
+\begin{Verbatim} [frame=single,framesep=6.5mm,label=\fbox{VLE \ce{N2} -- Ethane mixture: NpT run},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# ms2 parameterfile 
+# General simulation parameters
+Units           =       SI
+LengthUnit      =       3.5
+EnergyUnit      =       100.0
+MassUnit        =       40.0
+Simulation      =       MD
+Integrator      =       Gear
+TimeStep        =       5.0E-4
+Ensemble        =       NPT
+MCORSteps       =       1000
+NVTSteps        =       10000
+NPTSteps        =       200000
+RunSteps        =       3000000
+ResultFreq      =       1000
+ErrorsFreq      =       5000
+VisualFreq      =       50000
+CutoffMode      =       COM
+NEnsembles      =       1
+LongRange       =       RF
+
+# Ensemble 1
+Temperature     =       230
+Pressure        =       9 
+Density         =       16.3
+PistonMass      =       5.0E-4
+NParticles      =       1372
+NComponents     =       2
+
+PotModel        =       C2H6_VIII.pm
+MolarFract      =       0.78
+ChemPotMethod   =       ThermoInt
+LambdaMin       =       0.2
+NBins           =       100
+LambdaStepMax   =       0.1
+LambdaExponent  =       0.5
+NTest           =       5000 
+
+PotModel        =       N2_XX.pm
+MolarFract      =       0.22
+ChemPotMethod   =       ThermoInt
+LambdaMin       =       0.2
+NBins           =       100
+LambdaStepMax   =       0.1
+LambdaExponent  =       0.5
+NTest           =       5000 
+
+eta             =       1.0
+xi              =       0.974
+Cutoff          =       4.0         
+Epsilon         =       1.0E10      
+\end{Verbatim}
+After the \textit{NpT} simulation, a pseudo-\textit{\textmu VT} simulation using the Grand Equilibrium (GE) method is performed to calculate the corresponding vapor state. The parameters for the liquid phase, specified in Lines 21 to 54, are taken from the preceding \textit{NpT} simulation.
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{VLE \ce{N2} -- Ethane mixture: GE run},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+# ms2 parameterfile 
+# General simulation parameters
+Units           =       SI
+LengthUnit      =       3.5
+EnergyUnit      =       100.0
+MassUnit        =       40.0
+Simulation      =       MC
+IntDegFreed     =       Off
+Acceptance      =       0.5
+Ensemble        =       GE
+NVTSteps        =       10000 
+mueVTSteps      =       25000 
+RunSteps        =       200000 
+ResultFreq      =       1000
+ErrorsFreq      =       5000
+VisualFreq      =       0
+CutoffMode      =       COM
+NEnsembles      =       1
+LongRange       =       RF  
+
+# Ensemble 1
+# fluid
+Temperature     =       230.0
+Pressure0       =       9.001074374
+LiqDensity      =       16.188737725
+VarDensity      =       0.004202493
+LiqEnthalpy     =      -10216.315972451
+VarEnthalpy     =       2.374730282
+LiqBetaT        =       0.006881296
+VarBetaT        =       0.000282988
+LiqdHdP         =      -0.001112429
+VardHdP         =       0.002592100
+
+# vapor
+Density         =       0.0205
+NParticles      =       864
+NComponents     =       2
+
+PotModel        =       N2_XX.pm
+MoleFract       =       0.5
+LiqMoleFract    =       0.219387755
+ChemPot         =      -2.475316212         
+VarChemPot      =       0.015244704
+PartMolVol      =       0.071741468         
+VarPartMolVol   =       0.008221375
+
+PotModel        =       C2H6_VIII.pm
+MoleFract       =       0.5
+LiqMolarFract   =       0.779154519
+ChemPot         =      -4.687552027         
+VarChemPot      =       0.032047305
+PartMolVol      =       0.083500211         
+VarPartMolVol   =       0.020095122
+
+
+eta             =       1.0
+xi              =       0.974
+Cutoff          =       4.0
+Epsilon         =       1.0E10
+\end{Verbatim}
+	
+
+
+\section{calculating configurational properties}
+\label{sec:Example_calculating configurational properties}
+In this example the radial distribution function (RDF) in a mixture of LiCl and ethanol is calculated. The calculation is done in a two-step process. In a first \textit{NpT} simulation the density of the mixture is determined. This computed density is used in the following \textit{NVT} simulation to calculate the RDF. In line 17 the keyword \texttt{RDFFreq} enables the calculation of the RDF. The value of keyword \texttt{RDFFreq} sets the interval in time steps in which the results are saved in the seperate \texttt{*.rdf} file. The keyword \texttt{NumShells} in line 34 determines how often the local density between a particle and the cutoff radius is calculated. In this example, the long-range correction is carried out using the ewald method (see Section \ref{sec:Ewald summation}) . The type of correction to be used can be determined with the keyword \texttt{LongRange} (line 19). The parameters in lines 20-23 are used to control the ewald correction in regard of accuracy and computational effort. For example, a higher number of vectors in the reciprocal space (\texttt{NVecMax}) can increase accuracy but also the computation time. The remaining keywords are described in example \ref{sec:Example_Lennard-Jones Fluid}.\\
+In the \texttt{*.rdf} file, the local densities are written in columns with reference to the distance in the first column. The top two rows define the particles examined. The first row specifies the particles in ascending ordner according to the listing in the \texttt{*.par} file. If a particle is made up of several groups in the \texttt{*.pm} file, the second row determines which group from the particle is currently being considered. This listing also occurs in ascending order, this time the order in the \texttt{*.pm} file is used. The data can be processed with external tools such as python. An example of a \texttt{*.rdf} file is in \ref{sec:rdf - file}.\\\\
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{RDF of LiCl-ethanol mixture},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+#
+# General simulation parameters
+#
+Units       =       SI
+LengthUnit  =       3.5
+EnergyUnit  =       100.0
+MassUnit    =       40.0
+Simulation  =       MD
+Integrator  =       Gear
+TimeStep    =       0.5E-03
+Ensemble    =       NVT
+NVTSteps    =       300000
+RunSteps    =       2000000
+ResultFreq  =       1000
+ErrorsFreq  =       5000
+VisualFreq  =       0
+RDFFreq     =       1000
+CutoffMode  =       COM
+LongRange   =       Ewald
+Kappa       =       5.6
+NsqMax      =       27
+NMax        =       5
+NVecMax     =       1000
+NEnsembles  =       1
+#
+# Ensemble 1
+#
+Temperature =       298.15
+Pressure    =       0.1
+Density     =       17.206057398
+PistonMass  =       5.0E-4
+NParticles  =       1000
+NComponents =       3
+NumShells   =       700
+
+PotModel    =       C2H6O_IV.pm
+MolarFract  =       0.996
+
+PotModel    =       Cl_1-_X.pm
+MolarFract  =       0.002
+
+PotModel    =       Li_1+_IX.pm
+MolarFract  =       0.002
+
+eta         =       1.0
+xi          =       1.0
+
+eta         =       1.0
+xi          =       1.0
+
+eta         =       1.0
+xi          =       1.0
+
+Cutoff      =       6
+Epsilon     =       1.0E10
+\end{Verbatim}
+
+
+\section{calculating transport properties}
+\label{sec:Example_calculating transport properties}
+In this example transport properties are calculated. First, the density is computed in a \textit{NpT} simulation and the resulting value used for the \textit{NVT} simulation. The keyword \texttt{CorrfunMode} in line 23 enables the computation of transport properties. A computation of transport properties is only possible if the transport property calculation has been enabled for the compilation, see \ref{sec:Compiling ms2}. The settings in lines 34-38 set the parameters for the correlation functions with which the transport properties are calculated. The keyword \texttt{StepsCorrfun} determines how many time steps the simulation runs before the next autocorrelation function calculation is started. The keywords in lines 35-38 specify (in time steps) the length of the autocorrelation function, the separation of the subsequent function, writing the full function as an output to the \texttt{*.rtr} file and saving the result of the computation in the \texttt{*.res} file, see \ref{sec:Keywords}. The remaining keywords are described in example \ref{sec:Example_Lennard-Jones Fluid}. When calculating transport properties, a higher number of time steps (line 13) may be required than for simulations without determining transport properties. The required number depends on the system and the properties being analyzed. This also affects the required duration of the sampling functions and the interval between successive evaluations.\\ 
+The number of time steps after which a new autocorrelation function is started is determined by the decay behavior of the function. A new function can only be started when it has decayed sufficiently. The length of the autocorrelation function is determined by the system and the analyzed variable. A function must be long enough to decay sufficiently. A longer function may therefore be necessary, but can lead to significantly higher computational costs. To determine the decay behavior of the correlation functions, the \texttt{*.rtr} file can be used.\\\\
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{NaI-ethanol mixture},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+#
+# General simulation parameters
+#
+Units        =       SI
+LengthUnit   =       3
+EnergyUnit   =       100.0
+MassUnit     =       54.0
+Simulation   =       MD
+Integrator   =       Gear
+TimeStep     =       0.5E-03
+Ensemble     =       NVT
+NVTSteps     =       500000
+RunSteps     =       6000000
+ResultFreq   =       1000
+ErrorsFreq   =       5000
+CutoffMode   =       COM
+LongRange    =       Ewald
+Kappa        =       5.6
+NsqMax       =       27
+NMax	 =       5
+NVecMax      =       1000
+NEnsembles   =       1
+CorrfunMode  =       yes
+#
+# Ensemble 1
+#
+Temperature  =       298.15
+Pressure     =       0.1
+Density      =       17.896870944
+PistonMass   =       5.0E-4
+NParticles   =       5000
+NComponents  =       3
+StepsCorrfun =       1
+Corrlength   =       11582
+SpanCorrfun  =       83
+ViewCorrfun  =       20
+ResultFreqCF =       1
+
+PotModel     =       C2H6O_IV.pm
+MolarFract   =       0.9412
+
+PotModel     =       I_1-_VIII.pm
+MolarFract   =       0.0294
+
+PotModel     =       Na_1+_XI.pm
+MolarFract   =       0.0294
+
+eta          =       1.0
+xi           =       1.0
+
+eta          =       1.0
+xi           =       1.0
+
+eta          =       1.0
+xi           =       1.0
+
+Cutoff       =       10
+Epsilon      =       1.0E10
+\end{Verbatim}
+
+%
+%\section{chemical potential by ThermoInt}
+%\label{sec:Example_chemical potential by ThermoInt}
+
+
+
+
+\section{\ce{NaCl}-Water Solution \& osmotic pressure}
+\label{sec:Example_NaCl-Water Solution osmotic pressure}
+In ms2 there are two options for the calculation of the osmotic pressure in the compiler settings, see \ref{sec:Compiling ms2}. In this example the pressure profile along the density profile is enabled. With this method, a spatial profile of the average pressure and densities of all components used is calculated and stored in a separate \texttt{*.dcp} file. An example of a \texttt{*.dcp} file is in \ref{sec:dcp - file}. The number of bins for this calculation is set in line 16 with the keyword \texttt{NumDenBins}. More bins lead to a higher spatial resolution with an increased computational cost. In lines 35, 39 and 43 the permeability of particles through the two inserted membranes is defined. The computation of the osmotic pressure is done in the \textit{NVT} ensemble with a density from a previous pseudo-\textit{NpT} simulation (see \ref{sec:osmotic pressure}). With the computed osmotic pressure, the activity of the solvent can be calculated. The osmotic pressure is written in the \texttt{*.res} file. The remaining keywords are described in example \ref{sec:Example_Lennard-Jones Fluid} and the osmotic pressure method is described in \ref{sec:osmotic pressure}. Systems that determine the osmotic pressure require significantly more time steps for equilibration and production runs than systems that do not calculate the osmotic pressure. The osmotic pressure is based on a concentration gradient. This gradient must first build up, which takes time. The number of steps one chooses to take for equilibration depends on the system and the available resources. If ions are involved in the calculation, the cut-off radius should be increased due to the long-range coulomb interactions. \\\\
+
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{NaCl-Water solution},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+#
+# General simulation parameters
+#
+Units        =       SI
+LengthUnit   =       3.5
+EnergyUnit   =       100.0
+MassUnit     =       60.0
+Simulation   =       MD
+Integrator   =       Gear
+TimeStep     =       0.35E-3
+Ensemble     =       NVT
+NVTSteps     =       7000000
+RunSteps     =       10000000
+ResultFreq   =       1000
+ErrorsFreq   =       4000
+NumDenBins   =       160
+CutoffMode   =       COM
+LongRange    =       Ewald
+Kappa        =       5.6
+NsqMax       =       27
+NVecMax      =       1000
+NMax         =       5
+NEnsembles   =       1
+
+#
+# Ensemble 1
+#
+Temperature  =       298.15
+Density      =       56.098570172
+NParticles   =       4000
+NComponents  =       3
+
+PotModel     =       H2O_V.pm
+MolarFract   =       0.99
+Permeability =       on
+
+PotModel     =       Na_1+_XXVII.pm
+MolarFract   =       0.005
+Permeability =       off
+
+PotModel     =       Cl_1-_XXVIII.pm
+MolarFract   =       0.005
+Permeability =       off
+
+
+eta          =       1.0
+xi           =       1.0
+
+eta          =       1.0
+xi           =       1.0
+
+eta          =       1.0
+xi           =       1.0
+
+Cutoff       =       6.0
+Epsilon      =       1.0E10
+\end{Verbatim}
+
+
+
+\section{multi-Ensemble method}
+\label{sec:Example_multi-Ensemble method}
+One can simulate several ensembles in one simulation run. In the following example, this feature is used to simulate two systems of potassium nitrate dissolved in water, which differ in the concentration of KNO$_{3}$. The keyword \texttt{NEnsembles} in line 24 determines how many ensembles are defined in the current simulation run. Each ensemble state point has to be parameterized individually. The settings for the type of simulation (line 4-23) are the same for all ensembles. The results are written in separate files. For more information on the method, see \ref{sec:multiple Ensembles for multiple state points}.\\
+
+
+\begin{Verbatim}[frame=single,framesep=6.5mm,label=\fbox{KNO$_{3}$-Water solution},numbers=left,numbersep=-10pt,xrightmargin=5cm]
+#
+# General simulation parameters
+#
+Units       =       SI
+LengthUnit  =       3.50
+EnergyUnit  =       100.0
+MassUnit    =       40.0
+Simulation  =       MD
+Integrator  =       Gear
+TimeStep    =       0.5E-3
+Ensemble    =       NPT
+NVTSteps    =       750000
+NPTSteps    =       750000
+RunSteps    =       1500000
+ResultFreq  =       1000
+ErrorsFreq  =       5000
+VisualFreq  =       0
+CutoffMode  =       COM
+LongRange   =       Ewald
+Kappa       =       5.6
+NsqMax      =       27
+NVecMax     =       1000
+NMax        =       5
+NEnsembles  =       2
+
+#
+# Ensemble 1
+#
+Temperature =       298.15 
+Pressure    =       0.1
+Density     =       50
+PistonMass  =       5.0E-4
+NParticles  =       8000
+NComponents =       3
+
+PotModel    =       H2O_XI.pm
+MoleFract   =       0.999
+
+PotModel    =       K_1+_XIII.pm
+MoleFract   =       0.0005
+
+PotModel    =       NO3_1-_I.pm
+MoleFract   =       0.0005
+
+eta         =       1.0
+xi          =       1.0
+
+eta         =       1.0
+xi          =       1.0
+
+eta         =       1.0
+xi          =       1.0
+
+Cutoff      =       4.0
+Epsilon     =       1.0E10
+
+#
+# Ensemble 2
+#
+Temperature =       298.15 
+Pressure    =       0.1
+Density     =       50
+PistonMass  =       5.0E-4
+NParticles  =       8000
+NComponents =       3
+
+PotModel    =       H2O_XI.pm
+MoleFract   =       0.998
+
+PotModel    =       K_1+_XIII.pm
+MoleFract   =       0.001
+
+PotModel    =       NO3_1-_I.pm.pm
+MoleFract   =       0.001
+
+eta         =       1.0
+xi          =       1.0
+
+eta         =       1.0
+xi          =       1.0
+
+eta         =       1.0
+xi          =       1.0
+
+Cutoff      =       4.0
+Epsilon     =       1.0E10
+\end{Verbatim}
+
+%
+%\section{humid air ensemble}
+%\label{sec:Example_humid air ensemble}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
