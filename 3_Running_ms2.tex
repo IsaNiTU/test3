@@ -4,7 +4,7 @@
 \chapter{Running \textit{ms}2}
 \label{sec:Runningms2}
 
-\textit{ms}2 was designed to be an easily applicable simulation engine. Therefore, the input files are limited to one file for the definition of the simulation scenario and one file for each molecular species used in the simulation. The output files contain structured information about the simulation. All calculated thermodynamic properties are summarized in one output file, which is easy to read and self-explanatory. For a more detailed evaluation of the simulation, the instantaneous and running averages of the most important thermodynamic properties are written to other files. In total, the current state of the simulation and many more details are written to several files that can be accessed during execution. The structure of the input files as well as the output files is shown in Figure~\ref{fig:File-structure}. Depending on the simulation type, additional specialized output files may be applicable, cf. chapter~\ref{sec:Methods} for details. 
+\textit{ms}2 was designed to be an easily applicable simulation engine. Therefore, the input files are limited to one file for the definition of the simulation scenario and one file for each molecular species used in the simulation. The output files contain structured information about the simulation. All calculated thermodynamic properties are summarized in one output file, which is easy to read and self-explanatory. For a more detailed evaluation of the simulation, the instantaneous and running averages of the most important thermodynamic properties are written to other files. In total, the current state of the simulation and many more details are written to several files that can be accessed during execution. The structure of the input files as well as the output files is shown in Figure~\ref{fig:File-structure}. Depending on the simulation type, additional specialized output files may be generated, cf. chapter~\ref{sec:Methods} for details. 
 
 \begin{figure}[h]
 	\centering
@@ -19,17 +19,9 @@
 \section{Input structure}
 \label{sec:Input structure}
 
-\textit{ms}2 expects at least two input files: the \texttt{*.par} and the \texttt{*.pm} file. The \texttt{*.par} file specifies the simulation \underline{par}ameters and the \texttt{*.pm} file the \underline{p}otential \underline{m}odel. The \texttt{*.par} file is the main file steering the actual simulation. It contains all input variables for the simulation process, such as simulation type, ensemble, number of equilibration and production steps, time step length, etc. The potential models must also declared in the \texttt{*.par} file. Each \texttt{*.pm} file specifies exactly one chemical substance. To calculate mixtures, several \texttt{*.pm} files have to be specified in the \texttt{*.par} file and accordingly the corresponding \texttt{*.pm} files have to be stored on the hard drive in the simulation execution directory.
+\textit{ms2} requires at least two input files: a \texttt{*.par} file and a \texttt{*.pm} file. The \texttt{*.par} file defines the simulation parameters and serves as the main control file for the simulation. It contains all relevant input variables, e.g. the simulation type, ensemble type, and  number of equilibration and production steps. The \texttt{*.pm} file specifies the potential model, with each file corresponding to exactly one chemical substance. All potential models used must also be declared within the \texttt{*.par} file. For simulations of mixtures, multiple \texttt{*.pm} files must be referenced in the \texttt{*.par} file. These files must be available in the execution directory when running the simulation.
 
-The information in both the \texttt{*.par} and the \texttt{*.pm} files are stored in a classical keyword syntax, i.e. each line consists of three parts: the keyword-string, an equal sign '\texttt{=}', and the keyword value, which can be a string or a numeric value. Each line in both input file types specifies thereby one information, is empty or contains a comment. The comment symbol $\#$ and everything after it up to the end of the line is ignored by \textit{ms}2 in the same way as empty lines are. It is recommended to use only spaces instead of tabs, since the latter may cause problems using input files generated on other platforms. 
-
-A line setting a parameter in either \texttt{*.par} or \texttt{*.pm} file always consists of a keyword name \texttt{XXX}, the \texttt{=} symbol and the keyword value \texttt{YYY}, e.\,g.
-\begin{verbatim}
-      NVTSteps  =  100000
-\end{verbatim}
-which specifies the number of $NVT$ time steps as 100000.
-
-Leading spaces, trailing spaces and spaces surrounding = symbol are ignored. Parameter values can be strings in some case or numeric values in other cases. Keyword names and keyword values that \textit{ms}2 expects for the \texttt{*.par} file and \texttt{*.pm} files are described in section \ref{sec:Keywords} in detail. Keywords must be present in the input files in the certain order. The program reads the input file sequentially. Unidentified parameters are ignored. Missing or misplaced parameters lead to the termination of the program with the corresponding error message.
+The information in both the \texttt{*.par} and \texttt{*.pm} files follows a classical keyword syntax, i.e., each line consists of a keyword, an assignment operator \texttt{=}, and a corresponding value, which may be either a string or a numerical value. Each line defines exactly one parameter, or is empty, or contains a comment. Comments are introduced by the \texttt{\#} symbol; all characters following it up to the end of the line are ignored by \textit{ms}2, as are empty lines. Tabs and spaces are generally treated equivalently; however, spaces are recommended for consistency across different editors. Leading and trailing whitespace, as well as spaces around the \texttt{=} symbol, are ignored. Input files are processed sequentially, and keywords must appear in the required order as defined below. Unrecognized parameters are ignored, whereas missing or misplaced parameters cause program termination with an error message.
 
 
 \subsection{Parameter file}
@@ -78,7 +70,8 @@ Cutoff          =       4
 
 
 
-Table~\ref{tab_KeywordsParFile} lists all input parameters and options to be specified in the \texttt{*.par} file in section \ref{sec:Keywords}. The implemented methods behind these keywords are documented in section \ref{sec:Methods}. Creating a \texttt{*.par} file is facilitated by the \textit{ms}2 feature program \textit{ms2}\textit{par}. Its use is described in detail in section~\ref{sec:Keywords}.
+%Table~\ref{tab_KeywordsParFile} lists all input parameters and options to be specified in the \texttt{*.par} file in section \ref{sec:Keywords}. The implemented methods behind these keywords are documented in section \ref{sec:Methods}. Creating a \texttt{*.par} file is facilitated by the \textit{ms}2 feature program \textit{ms2}\textit{par}. 
+%Its use is described in detail in section~\ref{sec:Keywords}.
 
 \begin{table}[h!]
 \caption{Keywords required in the \texttt{*.par} file for any ensemble are marked with an~x.}
@@ -99,7 +92,7 @@ Table~\ref{tab_KeywordsParFile} lists all input parameters and options to be spe
 \end{table}
 
 
-
+\input{4_Keywords.tex}
 % auf was muss verwiesen werden:
 %- multiensemble 
 %- mpiMCCommonGroups
@@ -112,7 +105,7 @@ Table~\ref{tab_KeywordsParFile} lists all input parameters and options to be spe
 
 A \texttt{*.pm} file contains the molecular model, also called force field, for a given substance. It contains the relative positions and parameters of all interaction sites. The potential model file for methanol is shown below. Methanol was modeled by two LJ sites and three point charges \parencite{Schnabel2007_A}. 
 
-\textit{ms}2 can be favorably used in conjunction with the MolMod database for force field models from the \href{http://thermovm.mv.uni-kl.de/moleculeDB/}{\textit{Molecular Models of the Boltzmann-Zuse Society}} \parencite{Stephan_2019_B}. This database directly provides the \texttt{*.pm} files are required by \textit{ms}2. Hence, no conversion of units, the structure etc. is required. 
+\textit{ms}2 can be favorably used in conjunction with the MolMod database for force field models \parencite{Stephan_2019_B}. This database directly provides the \texttt{*.pm} files are required by \textit{ms}2. Hence, no conversion of units, the structure etc. is required. 
 
 All positions and distances in the \texttt{*.pm} file are given in \AA, the Lennard-Jones interaction parameters $\sigma$ and $\epsilon / k_{\text{B}}$ are given in \AA~and K, respectively, while the mass is given in atomic units ($u = 1.6605\,\times 10^{-27}$ kg). The magnitudes of the charges are specified in electronic charges ($e = 1.602 \times 10^{-19}$ C), while dipole moments and quadrupole moments are given in Debye ($D = 3.33564 \times 10^{-30}$ Cm) and Buckingham ($B = 3.33564 \times 10^{-40} \text{Cm}^{2}$), respectively. The orientations of the dipole and quadrupole are represented by spherical coordinates, where the azimuthal angle $\phi$ specifies the angle to the positive $x$ axis and the polar angle $\theta$ defines the angle to the positive $z$ axis. Both angles are specified in degrees. Molecular models can be orientated arbitrarily in the \texttt{*.pm} file. All site positions are automatically transformed into a principal axes coordinate system at the beginning of each simulation run by \textit{ms}2. The normalized site positions are written to a \texttt{.nrm} output file for each component.
 
@@ -247,7 +240,7 @@ All input parameters and options to be specified in the \texttt{*.pm} file are g
 	\hline
 	\texttt{charge} & \textit{double} & magnitude of point charge site in e & must be specified for charge site \\
 	\texttt{dipole} & \textit{double} & dipole moment for dipole site in D & must be specified for dipolar site \\
-	\texttt{quadrupole} & \textit{double} & quadrupole moment for quadrupole site in B & must be specified for quadrupolar site \\
+	\texttt{quadrupole} & \textit{double} & quadrupole moment for quadrupole site in B & must be specified for quadrupole site \\
 	\hline
 	\texttt{mass} & \textit{double} & mass in atomic units & must be specified for each site \\
 	\hline
@@ -273,8 +266,8 @@ All input parameters and options to be specified in the \texttt{*.pm} file are g
 
 
 
-\section{ms2 units system(s)}
-\label{sec:ms2 units system(s)}
+\section{$ms$2 units system(s)}
+\label{sec:$ms$2 units system(s)}
 
 The user can interact with \textit{ms}2 using the classical SI units system or the Lennard-Jones reduced units system. The latter is particularly convenient for studying model substances such as the Lennard-Jones fluid or the Stockmayer fluid, whereas the SI unit system can favorably be used for studying real substances. 
 

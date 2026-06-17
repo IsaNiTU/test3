@@ -1,8 +1,8 @@
 
 
 
-\chapter{Keywords for parameter (.par) files}
-\label{sec:Keywords}
+%\subsection*{Keywords for parameter (.par) files}
+%\label{sec:Keywords}
 
 % aus "ms2_global" Liste der "identifiers" als Grundlage verwenden.
 
@@ -15,17 +15,16 @@ Table \ref{tab_KeywordsParFile} gives an overview over the keywords (first colum
 
 
 
-
 %\section{Keywords listed alphabetical}
 %\label{sec:Keywords listed alphabetical}
 
 
 
-
+\renewcommand{\arraystretch}{1.0}
 \begin{landscape}
 	
 	\small
-	\setlength\tabcolsep{8pt}
+	\setlength\tabcolsep{6pt}
 	\begin{longtable}{llll}%[htbp]
 		\toprule
 		\onehalfspacing \textbf{keyword} & \textbf{value} & \textbf{explanation} &  \textbf{recommended value} \\
@@ -43,7 +42,7 @@ Table \ref{tab_KeywordsParFile} gives an overview over the keywords (first colum
 		\texttt{WallTime}    & &  &     \texttt{1420}\\
 		\texttt{TimeLimit}   & & Time window before \texttt{WallTime} is reached to write \texttt{*.rst} files  &       \texttt{120}\\
 		\midrule
-		\texttt{Units}                      &  \texttt{SI}       & physical properties in the *.par file are given in SI units        & \texttt{SI}  \\
+		\texttt{Units}                      &  \texttt{SI}       & physical properties in the *.par file are given in SI units        &   \\
 		\onehalfspacing            &  \texttt{reduced}  & physical properties in the *.par file are given in &\\
 		&	& reduced units with respect to the reference values of length~$\sigma_{\text{ref}}$,&\\ & & energy~$\varepsilon_{\text{ref}}$ and mass~$m_{\text{ref}}$    &     \\
 		\midrule
