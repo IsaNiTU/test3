@@ -19,25 +19,21 @@ index=totoc             % Index in Inhaltsverzeichnis (Koma-Script)
 ]
 {scrbook}               % Dokumentklasse (alternativ scrartcl oder scrreprt, Koma-Script) 
 
-% laedt die Bibliographie-Erweiterung biblatex
-\usepackage[ %
-backend=bibtex,         % Backend für biblatex [biber oder bibtex oder bibtex8]
-style=authoryear, % authoryear oder numeric (-comp --> compress-Option)
-bibstyle=authoryear,	% beeinflusst das Aussehen des Literaturverzeichnisses/ (reading oder authoryear etc.)
-maxbibnames=10,        % max. Anzahl Namen im Literaturverzeichnis 
-maxcitenames=1,        % max. Anzahl Namen bei authoryear Zitaten
-backref=true,          % Literaturverzeichnis mit Verweis Zitat-Seiten 
-%sorting=none,         % Verzeichnis nach Reihenfolge der Zitierung
-dashed=false          % kein Strich im Verzeichnis bei Autor-Mehrfachnennung
-%entryhead=true,		% für bibstyle "reading"
-%entrykey=false			% für bibstyle "reading"
-]
-{biblatex}
-% Anpassung Einzug und Absatzabstand an Dokumentlayout
-\setlength{\bibhang}{0em} 
-%\setlength{\bibitemsep}{\parskip}
-\setlength{\bibitemsep}{0.5cm}
-\setlength{\biblabelsep}{1cm}
+% Bibliography
+\usepackage[backend=bibtex, 
+style=numeric-comp,
+sorting=none, 
+maxnames=99, 
+minnames=99]{biblatex}
+\appto{\bibsetup}{\sloppy} %assure line-break in references
+\DeclareNameAlias{default}{given-family}
+
+\addbibresource{literatur_Manual.bib}
+
+% Bibliography layout
+%\setlength{\bibhang}{0em}
+%\setlength{\bibitemsep}{0.5cm}
+
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}	
@@ -45,8 +41,7 @@ dashed=false          % kein Strich im Verzeichnis bei Autor-Mehrfachnennung
 % Einbindung der bib-Datei
 
 %\addbibresource{literatur_Manual,../../../../FluidInterf/Modellfluide/Bibliothek,../../../../FluidInterf/Modellfluide/LiteratureInterfacialProp}	
-\addbibresource{literatur_Manual.bib}	
-
+%\addbibresource{literatur_Manual.bib}	
 
 
 \newrobustcmd*{\parentexttrack}[1]{%
